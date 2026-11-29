@@ -1,186 +1,238 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Virginia Villalba Martínez - Portfolio Neón</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Virginia Villalba Martínez · Desarrollo multiplataforma</title>
+  <meta name="description" content="Portfolio de Virginia Villalba Martínez, estudiante de Desarrollo de Aplicaciones Multiplataforma. Proyectos, hackathons y contacto.">
+  <meta name="theme-color" content="#E8EAEE">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        /* Ahora Tailwind usa nuestra variable CSS dinámica en lugar de un color fijo */
-                        'neon-purple': 'var(--color-primary)',
-                        'dark-bg': '#0d0d0f',
-                    },
-                    fontFamily: {
-                        'block': ['Montserrat', 'sans-serif'],
-                        'script': ['Pinyon Script', 'cursive'],
-                    }
-                }
-            }
-        }
-    </script>
-
-    <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
 </head>
-<body class="bg-dark-bg text-gray-100 font-block overflow-x-hidden min-h-screen relative custom-bg" data-theme="purple">
+<body>
 
-    <div class="fixed top-6 right-6 z-50 flex gap-4 bg-black/80 p-3 rounded-full border border-gray-700 backdrop-blur-md shadow-lg">
-        <button onclick="setTheme('purple')" class="w-6 h-6 rounded-full bg-[#A020F0] shadow-[0_0_10px_#A020F0] hover:scale-110 transition duration-300" title="Neón Morado"></button>
-        <button onclick="setTheme('teal')" class="w-6 h-6 rounded-full bg-[#00f0ff] shadow-[0_0_10px_#00f0ff] hover:scale-110 transition duration-300" title="Neón Verdeazulado"></button>
-        <button onclick="setTheme('bw')" class="w-6 h-6 rounded-full bg-white border-2 border-gray-300 shadow-[0_0_10px_rgba(255,255,255,0.3)] hover:scale-110 transition duration-300" title="Sobrio B/N"></button>
+  <a class="skip" href="#proyectos">Saltar a proyectos</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a href="#inicio" class="mark" aria-label="Inicio">V<span>/</span>VM</a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#logros">Logros</a>
+        <a href="#stack">Stack</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <p class="clock mono" aria-label="Hora local en Madrid"><span class="dot" aria-hidden="true"></span>Madrid <time id="clock">--:--</time></p>
     </div>
+  </header>
 
-    <header id="hero-section" class="relative flex flex-col items-center justify-center h-[80vh] border-b-2 border-neon-purple/20 overflow-hidden custom-bg">
-        
-        <div class="hero-grid pointer-events-none"></div>
+  <main id="inicio">
 
-        <canvas id="wave-canvas" class="absolute inset-0 z-0 pointer-events-none w-full h-full"></canvas>
-<div id="hero-content" class="flex flex-col items-center relative z-10 w-full">
-            <div class="w-48 h-48 mb-8 relative">
-                <svg class="w-full h-full fill-none stroke-neon-purple svg-neon-drop transition-colors duration-300" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
-                    
-                    <circle class="flicker-path" cx="50" cy="50" r="48" stroke="var(--neon-purple)" stroke-width="3" />
-                    <circle class="flicker-path" cx="50" cy="50" r="45" stroke="var(--neon-purple)" stroke-width="1.5" />
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow mono">Portfolio / 2026 — Desarrollo de Aplicaciones Multiplataforma</p>
 
-                    <circle class="flicker-path" cx="35" cy="50" r="10" stroke="var(--neon-purple)" stroke-width="2" />
+        <h1 class="name" aria-label="Virginia Villalba Martínez">
+          <span class="name__line" data-split>Virginia</span>
+          <span class="name__line name__line--alt" data-split>Villalba Martínez</span>
+        </h1>
 
-                    <path class="flicker-path" d="M48,65 C55,60 60,50 60,45 C60,35 50,25 40,25 C35,25 30,30 32,35 C35,45 45,55 48,65Z" stroke="var(--neon-purple)" stroke-width="1.5" />
-                    <path class="flicker-path" d="M60,45 C65,40 70,35 75,30" stroke="var(--neon-purple)" stroke-width="1.5" />
-                    <path class="flicker-path" d="M48,65 C50,70 55,75 60,80" stroke="var(--neon-purple)" stroke-width="1.5" />
-                    
-                    <circle class="flicker-path" cx="72" cy="27" r="1.5" stroke="var(--neon-purple)" stroke-width="1" />
-                    <circle class="flicker-path" cx="78" cy="33" r="1.5" stroke="var(--neon-purple)" stroke-width="1" />
-                    <circle class="flicker-path" cx="80" cy="22" r="1" stroke="var(--neon-purple)" stroke-width="1" />
-                    <circle class="flicker-path" cx="62" cy="78" r="1.5" stroke="var(--neon-purple)" stroke-width="1" />
-                    <circle class="flicker-path" cx="68" cy="82" r="1" stroke="var(--neon-purple)" stroke-width="1" />
-                </svg>
-            </div>
-            <div class="text-center">
-                <h1 class="text-5xl md:text-7xl font-bold uppercase text-white neon-text-white flicker-on-load transition-all duration-300">PORTFOLIO</h1>
-                <p class="text-4xl md:text-5xl font-script text-neon-purple neon-text-purple mt-2 transition-colors duration-300">Virginia Villalba Martínez &nbsp;x Proyectos</p>
-            </div>
+        <div class="hero__grid">
+          <p class="lede">
+            Construyo productos que la gente <em>quiere</em> usar: interfaces cuidadas, código limpio
+            y automatizaciones que ahorran trabajo real.
+          </p>
+
+          <dl class="facts mono">
+            <div><dt>Formación</dt><dd>CFGS DAM · en curso</dd></div>
+            <div><dt>Hackathons</dt><dd>2 podios · UAX 2025</dd></div>
+            <div><dt>Base</dt><dd>Navalcarnero, Madrid</dd></div>
+          </dl>
+
+          <div class="cta">
+            <a class="btn btn--solid" href="#proyectos">Ver proyectos <span aria-hidden="true">↓</span></a>
+            <a class="btn" href="mailto:vvillalbamartinez1501@gmail.com">Escríbeme</a>
+          </div>
         </div>
-    </header>
-
-    <section id="about" class="max-w-6xl mx-auto my-20 p-6 md:p-10 border-2 border-neon-purple rounded-xl bg-black/50 neon-box">
-        <h2 class="text-3xl font-bold text-center text-white neon-text-white uppercase mb-8 border-b-2 border-neon-purple inline-block pb-2 relative left-1/2 -translate-x-1/2 transition-colors duration-300">Sobre Mí</h2>
-        <p class="text-lg leading-relaxed mb-4 text-center max-w-3xl mx-auto">Hola, soy Virginia. Soy estudiante del grado superior en desarrollo de aplicaciones multiplataforma, me apasionan los retos y los trabajos llamativos al público.</p>
-        <p class="text-lg leading-relaxed text-center max-w-3xl mx-auto">Mi enfoque se centra en la optimización de la experiencia de usuario y la intensidad del diseño.</p>
+      </div>
     </section>
 
-    <section id="techstack" class="max-w-6xl mx-auto my-20 p-6">
-        <h2 class="text-3xl font-bold text-center text-white neon-text-white uppercase mb-12 border-b-2 border-neon-purple inline-block pb-2 relative left-1/2 -translate-x-1/2 transition-colors duration-300">Mi TechStack</h2>
-        
-        <div class="tech-wave-container grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div class="tech-item flex flex-col items-center gap-3 group"><i class="fab fa-html5 text-5xl text-neon-purple transition duration-300 group-hover:scale-110 group-hover:text-white group-hover:neon-text-white"></i> <span class="font-bold tracking-wide">HTML5</span></div>
-            <div class="tech-item flex flex-col items-center gap-3 group"><i class="fab fa-css3-alt text-5xl text-neon-purple transition duration-300 group-hover:scale-110 group-hover:text-white group-hover:neon-text-white"></i> <span class="font-bold tracking-wide">CSS3</span></div>
-            <div class="tech-item flex flex-col items-center gap-3 group"><i class="fab fa-js-square text-5xl text-neon-purple transition duration-300 group-hover:scale-110 group-hover:text-white group-hover:neon-text-white"></i> <span class="font-bold tracking-wide">JavaScript</span></div>
-            <div class="tech-item flex flex-col items-center gap-3 group"><i class="fab fa-python text-5xl text-neon-purple transition duration-300 group-hover:scale-110 group-hover:text-white group-hover:neon-text-white"></i> <span class="font-bold tracking-wide">Python</span></div>
-            <div class="tech-item flex flex-col items-center gap-3 group"><i class="fas fa-database text-5xl text-neon-purple transition duration-300 group-hover:scale-110 group-hover:text-white group-hover:neon-text-white"></i> <span class="font-bold tracking-wide">SQL</span></div>
-            <div class="tech-item flex flex-col items-center gap-3 group"><i class="fab fa-java text-5xl text-neon-purple transition duration-300 group-hover:scale-110 group-hover:text-white group-hover:neon-text-white"></i> <span class="font-bold tracking-wide">Java</span></div>
-            <div class="tech-item flex flex-col items-center gap-3 group"><i class="fab fa-git-alt text-5xl text-neon-purple transition duration-300 group-hover:scale-110 group-hover:text-white group-hover:neon-text-white"></i> <span class="font-bold tracking-wide">Git</span></div>
-            <div class="tech-item flex flex-col items-center gap-3 group"><i class="fab fa-github text-5xl text-neon-purple transition duration-300 group-hover:scale-110 group-hover:text-white group-hover:neon-text-white"></i> <span class="font-bold tracking-wide">GitHub</span></div>
+    <!-- HIGHLIGHT BAND -->
+    <section class="band" aria-label="Logro destacado">
+      <div class="wrap band__inner">
+        <p class="band__rank">1.º</p>
+        <div class="band__text">
+          <p class="mono band__label">Primer puesto</p>
+          <p class="band__title">Hackathon UAX de Innovación y Emprendimiento 2025</p>
         </div>
+        <a class="band__link mono" href="#logros">Ver logros →</a>
+      </div>
     </section>
 
-    <section id="projects" class="max-w-6xl mx-auto my-20 p-6">
-        <h2 class="text-3xl font-bold text-center text-white neon-text-white uppercase mb-12 border-b-2 border-neon-purple inline-block pb-2 relative left-1/2 -translate-x-1/2 transition-colors duration-300">Ejemplos de Trabajo</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-            
-            <div class="flex flex-col gap-4 border-2 border-neon-purple rounded-xl bg-black/50 p-8 neon-box transition-colors duration-300">
-                <h3 class="text-2xl font-bold uppercase text-white neon-text-white">Proyecto Local</h3>
-                <p class="text-gray-300 flex-grow">Esta web la realicé como aportación al Club de voleybol de mi pueblo, Navalcarnero, para así dar visibilidad a la actividad deportiva de nuestro pueblo. Este include un <strong>Frontend sólido</strong> y diseñado para agradar a los usuarios, además de la incorporación de <strong>automatizaciones con inteligencia artificial</strong> para subir como noticias individuales todas las publicaciones en la web oficial del Club.</p>
-                <div class="flex flex-wrap gap-6 mt-4">
-                    <a href="https://voley-navalcarnero.vercel.app/" target="_blank" rel="noopener" class="flex items-center gap-2 font-bold uppercase text-neon-purple neon-text-purple hover:text-white hover:neon-text-white transition duration-300">Web Live <i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
+    <!-- PROJECTS -->
+    <section id="proyectos" class="section">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 class="h2">Proyectos</h2>
+          <p class="section__note mono">Trabajo real, en producción y en demo</p>
+        </header>
 
-            <div class="flex flex-col gap-4 border-2 border-neon-purple rounded-xl bg-black/50 p-8 neon-box transition-colors duration-300">
-                <h3 class="text-2xl font-bold uppercase text-white neon-text-white">Ejemplo posible aportación</h3>
-                <p class="text-gray-300 flex-grow">Inspirándome en la web de redbull, donde muestran la información de todos los participantes de forma estética, cree este pequeño ejemplo de como podría verse la información de los luchadores.</p>
-                <div class="flex flex-wrap gap-6 mt-4">
-                    <a href="assets\demo\index.html" target="_blank" class="flex items-center gap-2 font-bold uppercase text-neon-purple neon-text-purple hover:text-white hover:neon-text-white transition duration-300">Web Live <i class="fas fa-external-link-alt"></i></a>
-                </div>
+        <!-- Project: Voley -->
+        <article class="project">
+          <div class="project__visual visual-voley" aria-hidden="true">
+            <div class="court">
+              <span class="court__net"></span>
+              <span class="court__line court__line--a"></span>
+              <span class="court__line court__line--b"></span>
             </div>
+            <ol class="flow mono">
+              <li class="flow__step"><span class="flow__k">Entrada</span>Publicación del club</li>
+              <li class="flow__arrow">→</li>
+              <li class="flow__step flow__step--ai"><span class="flow__k">Proceso</span>Automatización IA</li>
+              <li class="flow__arrow">→</li>
+              <li class="flow__step"><span class="flow__k">Salida</span>Noticia en la web</li>
+            </ol>
+          </div>
 
-        </div>
+          <div class="project__body">
+            <p class="tag mono">Cliente real · Club de Voleibol Navalcarnero</p>
+            <h3 class="h3">Web oficial del club de voley</h3>
+            <p>
+              Una aportación al club de voleibol de mi pueblo para dar visibilidad a su actividad deportiva.
+              Frontend sólido pensado para los aficionados y una automatización con IA que convierte cada
+              publicación del club en una noticia individual en la web, sin trabajo manual.
+            </p>
+            <ul class="chips mono">
+              <li>Frontend</li><li>UX</li><li>Automatización IA</li><li>Vercel</li>
+            </ul>
+            <a class="link" href="https://voley-navalcarnero.vercel.app/" target="_blank" rel="noopener">Ver web en vivo <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <!-- Project: Velada demo -->
+        <article class="project project--flip">
+          <div class="project__visual visual-fight" aria-hidden="true">
+            <p class="fight__bg">BYVIRUZZ</p>
+            <img src="assets/demo/assets/img/byviruzz.png" alt="" width="218" height="239" loading="lazy">
+            <dl class="fight__stats mono">
+              <div><dt>Altura</dt><dd>1.82 m</dd></div>
+              <div><dt>Peso</dt><dd>82.5 kg</dd></div>
+              <div><dt>Récord</dt><dd>2-1-0</dd></div>
+            </dl>
+          </div>
+
+          <div class="project__body">
+            <p class="tag mono">Concepto · Ficha de luchador</p>
+            <h3 class="h3">Perfil de atleta para un evento de boxeo</h3>
+            <p>
+              Inspirada en cómo las grandes marcas deportivas presentan a sus atletas, diseñé esta ficha
+              que muestra biografía, estadísticas e historial de combates de forma visual, con temas de
+              color intercambiables.
+            </p>
+            <ul class="chips mono">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Diseño visual</li>
+            </ul>
+            <a class="link" href="assets/demo/index.html" target="_blank" rel="noopener">Abrir demo <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section id="aportaciones" class="max-w-4xl mx-auto my-20 p-6 md:p-10 border-2 border-neon-purple rounded-xl bg-black/50 neon-box transition-colors duration-300">
-        <h2 class="text-3xl font-bold text-center text-white neon-text-white uppercase mb-8 border-b-2 border-neon-purple inline-block pb-2 relative left-1/2 -translate-x-1/2 transition-colors duration-300">Aportaciones</h2>
-        <ul class="flex flex-col gap-4 text-lg">
-            <li class="relative pl-8 border-b border-neon-purple/30 pb-3 transition-colors duration-300">
-                <a href="https://www.linkedin.com/posts/v-villalba-mart%C3%ADnez-bb49a539a_muchas-gracias-fundaci%C3%B3n-uax-por-la-oportunidad-share-7400554242098495488-fIC9?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGII3ngB7D42AwyRX6bKg2z2HpNtF3fC9mg" rel="noopener noreferrer" class="relative block pl-8 text-white neon-text-white transition duration-300 enlace-aportacion group">
-                <span class="absolute left-0 text-neon-purple neon-text-purple transition duration-300 flecha-aportacion">→</span> (Linkedin) 1er puesto en el Hackathon UAX de emprendimiento 2025.
-                </a>
-                <a href="https://fundacion.uax.com/formacion/approach-al-emprendimiento/hackathon/hackathon-innovacion-emprendimiento-social-2025.html" rel="noopener noreferrer" class="relative block pl-8 text-white neon-text-white transition duration-300 enlace-aportacion group mt-3">
-                <span class="absolute left-0 text-neon-purple neon-text-purple transition duration-300 flecha-aportacion">→</span> (Web) 1er puesto en el Hackathon UAX de emprendimiento 2025.
-                </a>
-            </li>
-            <li class="relative pl-8 border-b border-neon-purple/30 pb-3 transition-colors duration-300">
-                <a href="https://www.uax.com/noticias/hackathon-uax-innovacion-impacto-social" rel="noopener noreferrer" class="relative block pl-8 text-white neon-text-white transition duration-300 enlace-aportacion group">
-                <span class="absolute left-0 text-neon-purple neon-text-purple transition duration-300 flecha-aportacion">→</span>  2do puesto en el Hackathon solidario UAX 2025.
-                </a>
-            </li>
+    <!-- ACHIEVEMENTS -->
+    <section id="logros" class="section section--tight">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 class="h2">Logros</h2>
+          <p class="section__note mono">Competiciones y reconocimientos</p>
+        </header>
+
+        <ul class="awards">
+          <li class="award">
+            <span class="award__place">1.º</span>
+            <div class="award__info">
+              <p class="award__title">Hackathon UAX de Innovación y Emprendimiento Social</p>
+              <p class="award__meta mono">Fundación UAX · 2025</p>
+            </div>
+            <div class="award__links mono">
+              <a href="https://fundacion.uax.com/formacion/approach-al-emprendimiento/hackathon/hackathon-innovacion-emprendimiento-social-2025.html" target="_blank" rel="noopener">Web ↗</a>
+              <a href="https://www.linkedin.com/posts/v-villalba-mart%C3%ADnez-bb49a539a_muchas-gracias-fundaci%C3%B3n-uax-por-la-oportunidad-share-7400554242098495488-fIC9" target="_blank" rel="noopener">LinkedIn ↗</a>
+            </div>
+          </li>
+          <li class="award">
+            <span class="award__place">2.º</span>
+            <div class="award__info">
+              <p class="award__title">Hackathon Solidario UAX</p>
+              <p class="award__meta mono">Universidad Alfonso X el Sabio · 2025</p>
+            </div>
+            <div class="award__links mono">
+              <a href="https://www.uax.com/noticias/hackathon-uax-innovacion-impacto-social" target="_blank" rel="noopener">Noticia ↗</a>
+            </div>
+          </li>
         </ul>
+      </div>
     </section>
 
-    <section id="contacto" class="max-w-7xl mx-auto my-32 p-6">
-        <h2 class="text-4xl md:text-5xl font-bold text-center text-white neon-text-white uppercase mb-16 border-b-4 border-neon-purple inline-block pb-4 relative left-1/2 -translate-x-1/2 transition-colors duration-300">Ponte en Contacto</h2>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            
-            <a href="https://www.linkedin.com/in/v-villalba-mart%C3%ADnez-bb49a539a/" target="_blank" rel="noopener noreferrer" class="contact-card flex flex-col items-center justify-center text-center p-12 border-2 border-neon-purple rounded-2xl bg-black/50 neon-box transition-all duration-300">
-                <i class="fab fa-linkedin contact-icon text-7xl text-neon-purple mb-6 transition-all duration-300"></i>
-                <h3 class="contact-title text-3xl font-bold text-white mb-2 transition-all duration-300">LinkedIn</h3>
-                <span class="text-gray-400 text-lg">Conectemos</span>
-            </a>
-            
-            <a href="https://github.com/vvillalbamartinez1501-glitch" target="_blank" rel="noopener noreferrer" class="contact-card flex flex-col items-center justify-center text-center p-12 border-2 border-neon-purple rounded-2xl bg-black/50 neon-box transition-all duration-300">
-                <i class="fab fa-github contact-icon text-7xl text-neon-purple mb-6 transition-all duration-300"></i>
-                <h3 class="contact-title text-3xl font-bold text-white mb-2 transition-all duration-300">GitHub</h3>
-                <span class="text-gray-400 text-lg">Mira mi código</span>
-            </a>
-
-            <a href="mailto:vvillalbamartinez1501@gmail.com" class="contact-card flex flex-col items-center justify-center text-center p-12 border-2 border-neon-purple rounded-2xl bg-black/50 neon-box transition-all duration-300">
-                <i class="fas fa-envelope contact-icon text-7xl text-neon-purple mb-6 transition-all duration-300"></i>
-                <h3 class="contact-title text-xs font-bold text-white mb-2 transition-all duration-300">vvillalbamartinez1501@gmail.com</h3>
-                <span class="text-gray-400 text-lg">Escríbeme</span>
-            </a>
-
-            <a href="tel:+640780007" class="contact-card flex flex-col items-center justify-center text-center p-12 border-2 border-neon-purple rounded-2xl bg-black/50 neon-box transition-all duration-300">
-                <i class="fas fa-phone-alt contact-icon text-7xl text-neon-purple mb-6 transition-all duration-300"></i>
-                <h3 class="contact-title text-3xl font-bold text-white mb-2 transition-all duration-300">Teléfono</h3>
-                <span class="text-gray-400 text-lg">Hablemos</span>
-            </a>
-            
+    <!-- STACK + ABOUT -->
+    <section id="stack" class="section section--tight">
+      <div class="wrap split">
+        <div class="about">
+          <h2 class="h2">Sobre mí</h2>
+          <p class="about__big">
+            Hola, soy Virginia. Estudio el grado superior en Desarrollo de Aplicaciones Multiplataforma
+            y me mueven los retos y los proyectos que llaman la atención del público.
+          </p>
+          <p class="about__small">
+            Mi enfoque está en optimizar la experiencia de usuario sin renunciar a un diseño con carácter.
+          </p>
         </div>
+
+        <div class="stack">
+          <h2 class="h2">Stack</h2>
+          <table class="spec mono">
+            <tbody>
+              <tr><th scope="row">Lenguajes</th><td>Java · Python · JavaScript</td></tr>
+              <tr><th scope="row">Web</th><td>HTML5 · CSS3</td></tr>
+              <tr><th scope="row">Datos</th><td>SQL</td></tr>
+              <tr><th scope="row">Flujo</th><td>Git · GitHub</td></tr>
+              <tr><th scope="row">Extra</th><td>Automatización con IA</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
-    <footer class="text-center py-10 border-t-2 border-neon-purple/20 mt-20 transition-colors duration-300">
-        <p class="text-gray-400 mb-4">&copy; 2026 Virginia Villalba Martínez. Portfolio diseñado inspirado en Ibai Llanos & Ronin FC.</p>
-    </footer>
+    <!-- CONTACT -->
+    <section id="contacto" class="contact">
+      <div class="wrap">
+        <p class="mono contact__label">¿Tienes un proyecto o una vacante?</p>
+        <h2 class="contact__title">Hablemos.</h2>
 
-    <div id="videoModal" class="hidden fixed inset-0 z-50 bg-black/95 items-center justify-center p-4">
-        <div class="relative w-full max-w-4xl bg-black border-2 border-neon-purple neon-box transition-colors duration-300">
-            <button class="close-modal absolute -top-12 right-0 text-4xl text-white hover:text-neon-purple hover:neon-text-purple transition">&times;</button>
-            <div class="relative pb-[56.25%] h-0 overflow-hidden">
-                <iframe id="videoIframe" class="absolute top-0 left-0 w-full h-full" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-            </div>
+        <div class="contact__mail">
+          <a href="mailto:vvillalbamartinez1501@gmail.com" class="mail" id="mail">vvillalbamartinez1501@gmail.com</a>
+          <button type="button" class="copy mono" id="copy" data-copy="vvillalbamartinez1501@gmail.com">Copiar</button>
         </div>
+
+        <ul class="contact__links mono">
+          <li><a href="https://www.linkedin.com/in/v-villalba-mart%C3%ADnez-bb49a539a/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://github.com/vvillalbamartinez1501-glitch" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="tel:+34640780007">+34 640 78 00 07</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner mono">
+      <p>© 2026 Virginia Villalba Martínez</p>
+      <p>Diseñado y programado a mano · Desplegado en GitHub Pages</p>
     </div>
+  </footer>
 
-    <script src="assets/js/script.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
