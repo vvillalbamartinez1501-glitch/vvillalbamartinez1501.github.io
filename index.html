@@ -34,7 +34,10 @@
 
     <!-- HERO -->
     <section class="hero">
-      <div class="wrap">
+      <div class="hero3d" id="hero3d" aria-hidden="true">
+        <p class="hint mono">Arrastra para girar · clic para transformar</p>
+      </div>
+      <div class="wrap hero__content">
         <p class="eyebrow mono">Portfolio / 2026 — Desarrollo de Aplicaciones Multiplataforma</p>
 
         <h1 class="name" aria-label="Virginia Villalba Martínez">
@@ -85,10 +88,14 @@
         <!-- Project: Voley -->
         <article class="project">
           <div class="project__visual visual-voley" aria-hidden="true">
-            <div class="court">
-              <span class="court__net"></span>
-              <span class="court__line court__line--a"></span>
-              <span class="court__line court__line--b"></span>
+            <div class="court3d" id="court3d">
+              <div class="court">
+                <span class="court__net"></span>
+                <span class="court__line court__line--a"></span>
+                <span class="court__line court__line--b"></span>
+              </div>
+              <p class="hint mono">Arrastra para girar · toca el balón para rematar</p>
+              <p class="score mono">Toques <span id="touches">0</span></p>
             </div>
             <ol class="flow mono">
               <li class="flow__step"><span class="flow__k">Entrada</span>Publicación del club</li>
@@ -114,32 +121,6 @@
           </div>
         </article>
 
-        <!-- Project: Velada demo -->
-        <article class="project project--flip">
-          <div class="project__visual visual-fight" aria-hidden="true">
-            <p class="fight__bg">BYVIRUZZ</p>
-            <img src="assets/demo/assets/img/byviruzz.png" alt="" width="218" height="239" loading="lazy">
-            <dl class="fight__stats mono">
-              <div><dt>Altura</dt><dd>1.82 m</dd></div>
-              <div><dt>Peso</dt><dd>82.5 kg</dd></div>
-              <div><dt>Récord</dt><dd>2-1-0</dd></div>
-            </dl>
-          </div>
-
-          <div class="project__body">
-            <p class="tag mono">Concepto · Ficha de luchador</p>
-            <h3 class="h3">Perfil de atleta para un evento de boxeo</h3>
-            <p>
-              Inspirada en cómo las grandes marcas deportivas presentan a sus atletas, diseñé esta ficha
-              que muestra biografía, estadísticas e historial de combates de forma visual, con temas de
-              color intercambiables.
-            </p>
-            <ul class="chips mono">
-              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Diseño visual</li>
-            </ul>
-            <a class="link" href="assets/demo/index.html" target="_blank" rel="noopener">Abrir demo <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
       </div>
     </section>
 
@@ -193,6 +174,14 @@
 
         <div class="stack">
           <h2 class="h2">Stack</h2>
+          <div class="tagsphere" id="tagsphere" aria-hidden="true">
+            <ul>
+              <li>Java</li><li>Python</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li>
+              <li>SQL</li><li>Git</li><li>GitHub</li><li>IA</li><li>Three.js</li>
+              <li>UX</li><li>Vercel</li><li>Android</li><li>JSON</li><li>APIs</li><li>Figma</li>
+            </ul>
+            <p class="hint mono">Arrastra la esfera</p>
+          </div>
           <table class="spec mono">
             <tbody>
               <tr><th scope="row">Lenguajes</th><td>Java · Python · JavaScript</td></tr>
@@ -234,5 +223,12 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="assets/js/scenes.js"></script>
 </body>
 </html>
